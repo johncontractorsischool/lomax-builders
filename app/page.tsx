@@ -319,6 +319,7 @@ export default function Home() {
                 <input
                   name="smsOptIn"
                   type="checkbox"
+                  defaultChecked
                   aria-describedby="sms-disclosure"
                 />
                 <span>
