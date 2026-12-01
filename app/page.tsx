@@ -316,11 +316,19 @@ export default function Home() {
                 </p>
               )}
               <label className="checkbox-label sms-opt-in">
-                <input name="smsOptIn" type="checkbox" defaultChecked />
+                <input
+                  name="smsOptIn"
+                  type="checkbox"
+                  aria-describedby="sms-disclosure"
+                />
                 <span>
                   I agree to receive text messages from Lomax Builders.
                 </span>
               </label>
+              <p className="sms-disclosure" id="sms-disclosure">
+                Message frequency may vary. Message and data rates may apply.
+                Reply STOP to unsubscribe or HELP for assistance.
+              </p>
               <button
                 className="submit-button"
                 type="submit"
