@@ -1,0 +1,136 @@
+.page {
+  min-height: 100svh;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.header {
+  background: #30382e;
+  color: #fffdf4;
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: calc(100% - 48px);
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 16px 0;
+}
+
+.logo {
+  display: block;
+  width: 150px;
+  height: auto;
+}
+
+.contactLink {
+  padding: 12px 0;
+  border-bottom: 1px solid #ffffff65;
+  font-size: 0.875rem;
+}
+
+.content {
+  width: calc(100% - 48px);
+  max-width: 800px;
+  margin: 56px auto 72px;
+}
+
+.title {
+  margin-bottom: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.company {
+  margin: 0 0 20px;
+  color: var(--olive);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.title h1 {
+  margin: 0 0 24px;
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.effectiveDate {
+  margin: 0;
+  color: #59614f;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.copy {
+  font-size: 1rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.copy h2 {
+  margin: 40px 0 16px;
+  font-size: 1.625rem;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.copy p {
+  margin: 0 0 16px;
+}
+
+.copy ul {
+  margin: 0 0 20px;
+  padding-left: 24px;
+}
+
+.copy li {
+  margin: 0 0 6px;
+}
+
+.copy a,
+.footer a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  width: calc(100% - 48px);
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 28px 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+@media (max-width: 600px) {
+  .logo {
+    width: 125px;
+  }
+
+  .content {
+    margin-top: 32px;
+    margin-bottom: 48px;
+  }
+
+  .title {
+    padding-bottom: 24px;
+  }
+}

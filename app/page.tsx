@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { projectTypes, timelines, referrals } from "../lib/inquiry";
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
@@ -315,14 +316,34 @@ export default function Home() {
                   {error}
                 </p>
               )}
-              <label className="checkbox-label sms-opt-in">
-                <input name="smsOptIn" type="checkbox" defaultChecked />
-                <span>
-                  I agree to receive text messages from Lomax Builders. Message
-                  frequency may vary. Message and data rates may apply. Reply STOP
-                  to unsubscribe or HELP for assistance.
-                </span>
-              </label>
+              <div className="checkbox-label sms-opt-in">
+                <input
+                  id="sms-opt-in"
+                  name="smsOptIn"
+                  type="checkbox"
+                  defaultChecked
+                  aria-describedby="sms-opt-in-details"
+                />
+                <p className="sms-opt-in-copy">
+                  <label htmlFor="sms-opt-in">
+                    I agree to receive SMS (text) notifications from Lomax
+                    Builders.
+                  </label>{" "}
+                  <span id="sms-opt-in-details">
+                    For more details, please visit our{" "}
+                    <Link
+                      href="/privacy-policy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Privacy Policy (opens in a new tab)"
+                    >
+                      Privacy Policy
+                    </Link>
+                    . Message frequency may vary. Message and data rates may
+                    apply. Reply STOP to unsubscribe or HELP for assistance.
+                  </span>
+                </p>
+              </div>
               <button
                 className="submit-button"
                 type="submit"
@@ -353,6 +374,27 @@ export default function Home() {
                 </svg>{" "}
                 Your inquiry goes directly to the Lomax Builders team.
               </p>
+              <p className="form-legal-notice">
+                By continuing, you accept our{" "}
+                <Link
+                  href="/privacy-policy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Privacy Policy (opens in a new tab)"
+                >
+                  Privacy Policy
+                </Link>{" "}
+                and{" "}
+                <Link
+                  href="/terms"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Terms and Conditions (opens in a new tab)"
+                >
+                  Terms and Conditions
+                </Link>
+                .
+              </p>
             </form>
           )}
         </section>
@@ -360,6 +402,10 @@ export default function Home() {
       <footer className="site-footer">
         <span>© {new Date().getFullYear()} Lomax Builders</span>
         <span className="footer-license">Contractor License #1163296</span>
+        <nav className="footer-legal-links" aria-label="Legal">
+          <Link href="/privacy-policy">Privacy Policy</Link>
+          <Link href="/terms">Terms &amp; Conditions</Link>
+        </nav>
         <span>Built around you.</span>
       </footer>
     </main>

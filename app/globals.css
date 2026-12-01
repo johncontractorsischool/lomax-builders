@@ -362,10 +362,17 @@ textarea:focus {
   align-items: flex-start;
   font-size: 0.875rem;
   line-height: 1.5;
+  cursor: default;
 }
 .sms-opt-in input {
   flex-shrink: 0;
   margin-top: 3px;
+}
+.sms-opt-in-copy {
+  margin: 0;
+}
+.sms-opt-in-copy label {
+  cursor: pointer;
 }
 .project-types {
   border: 0;
@@ -521,6 +528,27 @@ textarea {
   margin: 13px 0 0;
   line-height: 1.5;
   text-align: center;
+}
+.footer-legal-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.form-legal-notice {
+  margin: 12px 0 0;
+  color: var(--olive);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: center;
+}
+.sms-opt-in-copy a,
+.form-legal-notice a,
+.footer-legal-links a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .site-footer {
   max-width: 1550px;
