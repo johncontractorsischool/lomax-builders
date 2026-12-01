@@ -359,18 +359,13 @@ textarea:focus {
   cursor: pointer;
 }
 .checkbox-label.sms-opt-in {
+  align-items: flex-start;
   font-size: 0.875rem;
   line-height: 1.5;
-  margin-bottom: 6px;
 }
 .sms-opt-in input {
   flex-shrink: 0;
-}
-.sms-disclosure {
-  margin: 0 0 20px;
-  color: #72776b;
-  font-size: 0.875rem;
-  line-height: 1.5;
+  margin-top: 3px;
 }
 .project-types {
   border: 0;
