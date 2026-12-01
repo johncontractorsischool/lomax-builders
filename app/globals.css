@@ -358,6 +358,13 @@ textarea:focus {
   accent-color: var(--olive);
   cursor: pointer;
 }
+.checkbox-label.sms-opt-in {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.sms-opt-in input {
+  flex-shrink: 0;
+}
 .project-types {
   border: 0;
   padding: 0;

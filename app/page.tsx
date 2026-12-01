@@ -44,6 +44,7 @@ export default function Home() {
         body: JSON.stringify({
           ...Object.fromEntries(formData),
           newsletter: formData.get("newsletter") === "on",
+          smsOptIn: formData.get("smsOptIn") === "on",
         }),
       });
       const result = await response.json();
@@ -314,6 +315,12 @@ export default function Home() {
                   {error}
                 </p>
               )}
+              <label className="checkbox-label sms-opt-in">
+                <input name="smsOptIn" type="checkbox" defaultChecked />
+                <span>
+                  I agree to receive text messages from Lomax Builders.
+                </span>
+              </label>
               <button
                 className="submit-button"
                 type="submit"

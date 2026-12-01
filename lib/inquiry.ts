@@ -32,6 +32,7 @@ export type Inquiry = {
   referral: string;
   message: string;
   newsletter: boolean;
+  smsOptIn: boolean;
 };
 
 export function isEmail(value: string) {
@@ -78,6 +79,7 @@ export function parseInquiry(input: unknown): Inquiry {
     referral: field("referral", 100),
     message: field("message", 5000, false, true),
     newsletter: data.newsletter === true,
+    smsOptIn: data.smsOptIn === true,
   };
   if (!isEmail(inquiry.email))
     throw new Error("Please enter a valid email address.");
@@ -100,6 +102,9 @@ export function parseInquiry(input: unknown): Inquiry {
   if (data.newsletter !== undefined && typeof data.newsletter !== "boolean") {
     throw new Error("Please check the news and updates checkbox.");
   }
+  if (data.smsOptIn !== undefined && typeof data.smsOptIn !== "boolean") {
+    throw new Error("Please check the text messages checkbox.");
+  }
   return inquiry;
 }
 
@@ -115,6 +120,7 @@ export function inquiryMessage(inquiry: Inquiry) {
     `Budget: ${inquiry.budget ? `$${inquiry.budget}` : "Not provided"}`,
     `How they heard about us: ${inquiry.referral || "Not selected"}`,
     `News and updates opt-in: ${inquiry.newsletter ? "Yes" : "No"}`,
+    `Text messages opt-in: ${inquiry.smsOptIn ? "Yes" : "No"}`,
     "",
     "Additional details:",
     inquiry.message || "Not provided",
